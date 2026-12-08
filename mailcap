@@ -1,4 +1,4 @@
-image/*; sxiv %s
+image/*; nsxiv %s
 video/*; mpv %s
 audio/*; mpv --no-video %s
 application/pdf; zathura %s
