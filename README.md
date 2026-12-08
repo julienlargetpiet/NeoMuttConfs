@@ -7,7 +7,7 @@ and multimedia attachment support.
 ## Dependencies
 
 ```bash
-sudo apt install neomutt ncurses-term vim nsxiv mpv zathura zathura-pdf-poppler w3m chafa
+sudo apt install neomutt ncurses-term vim nsxiv mpv zathura zathura-pdf-poppler w3m chafa urlview
 ```
 
 | Dependency | Purpose |
@@ -21,6 +21,7 @@ sudo apt install neomutt ncurses-term vim nsxiv mpv zathura zathura-pdf-poppler 
 | zathura-pdf-poppler | PDF rendering backend |
 | W3M | HTML email rendering |
 | Chafa | Image rendering directly in the terminal |
+| urlview | url extractor |
 
 
 ## Installation
@@ -40,6 +41,22 @@ Create the cache directories:
 ```bash
 mkdir -p ~/.cache/neomutt/{headers,messages}
 chmod -R 700 ~/.cache/neomutt
+```
+
+Also to open links in the by default browser, do:
+
+```
+
+nvim ~/.urlview
+
+```
+
+And add:
+
+```
+
+COMMAND xdg-open
+
 ```
 
 ## Authentication
@@ -122,6 +139,7 @@ terminal configuration.
 | `v` | View attachments |
 | `y` | Send a message |
 | `$` | Synchronize mailbox |
+| `Ctrl+b` | Display al the links |
 | `?` | Display help |
 
 ## Multimedia support
