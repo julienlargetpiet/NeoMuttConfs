@@ -194,6 +194,8 @@ set mailcap_path = "~/.config/neomutt/mailcap"
 auto_view text/html
 alternative_order text/plain text/html
 
+bind attach <return> view-mailcap
+
 set pipe_decode = yes
 
 macro index,pager \Cb "<pipe-message>urlview<enter>" "Open URLs"
