@@ -1,0 +1,195 @@
+# ==========================================
+# Identity
+# ==========================================
+
+set realname = "Julien Larget-Piet"
+set from = "contact@example.com"
+set use_from = yes
+
+# ==========================================
+# IMAP
+# ==========================================
+
+set imap_user = "contact@example.com"
+set folder = "imaps://mail.example.com:993/"
+set spoolfile = "+INBOX"
+
+set imap_check_subscribed = yes
+set imap_list_subscribed = no
+set imap_idle = yes
+set imap_keepalive = 300
+
+# ==========================================
+# SMTP
+# ==========================================
+
+set smtp_url = "smtp://contact%40example.com@mail.example.com:587/"
+
+# Credentials
+source ~/.config/neomutt/credentials
+
+# ==========================================
+# TLS
+# ==========================================
+
+set ssl_starttls = yes
+set ssl_force_tls = yes
+set ssl_verify_host = yes
+set ssl_verify_dates = yes
+
+# ==========================================
+# Mailboxes
+# ==========================================
+
+set record = "+Sent"
+set postponed = "+Drafts"
+set trash = "+Trash"
+set copy = yes
+
+mailboxes +INBOX +Sent +Drafts +Trash +Junk
+
+# ==========================================
+# Cache
+# ==========================================
+
+set header_cache = "~/.cache/neomutt/headers"
+set message_cachedir = "~/.cache/neomutt/messages"
+
+# ==========================================
+# Notifications
+# ==========================================
+
+set mail_check = 30
+set mail_check_stats = yes
+set mail_check_stats_interval = 60
+set beep_new = yes
+set timeout = 10
+
+# ==========================================
+# General behaviour
+# ==========================================
+
+set editor = "vim"
+set sort = threads
+set sort_aux = reverse-last-date-received
+
+set mark_old = no
+set move = no
+set delete = ask-yes
+set quit = yes
+set include = yes
+set confirmappend = no
+
+set pager_index_lines = 8
+set pager_stop = yes
+
+# ==========================================
+# Sidebar
+# ==========================================
+
+set sidebar_visible = yes
+set sidebar_width = 28
+set sidebar_short_path = yes
+set sidebar_folder_indent = yes
+set sidebar_divider_char = "|"
+set sidebar_format = "%B%* %?N?%N/?%S"
+
+# Vim-style navigation
+
+bind index j next-entry
+bind index k previous-entry
+
+bind pager j next-line
+bind pager k previous-line
+
+bind index,pager g noop
+bind index gg first-entry
+bind index G last-entry
+
+bind index,pager \Cd half-down
+bind index,pager \Cu half-up
+
+# Sidebar navigation
+
+bind index,pager \Cj sidebar-next
+bind index,pager \Ck sidebar-prev
+bind index,pager \Cl sidebar-open
+bind index,pager B sidebar-toggle-visible
+
+# Quick mailbox access
+
+macro index,pager gi "<change-folder>=INBOX<enter>" "Inbox"
+macro index,pager gs "<change-folder>=Sent<enter>" "Sent"
+macro index,pager gd "<change-folder>=Drafts<enter>" "Drafts"
+macro index,pager gt "<change-folder>=Trash<enter>" "Trash"
+macro index,pager gj "<change-folder>=Junk<enter>" "Junk"
+
+# ==========================================
+# Message headers
+# ==========================================
+
+ignore *
+unignore From To Cc Date Subject Reply-To
+hdr_order From To Cc Date Subject Reply-To
+
+# ==========================================
+# Display formats
+# ==========================================
+
+set date_format = "%d/%m/%Y %H:%M"
+set index_format = "%4C %Z %D %-22.22F %s"
+
+# ==========================================
+# Colors - Burgundy & Beige
+# ==========================================
+
+set color_directcolor = yes
+
+# General interface
+
+color normal          #292321 #F5EDDF
+color indicator       #F5EDDF #802D40
+color status          #F5EDDF #802D40
+color tree            #802D40 #F5EDDF
+color error           #B00020 #F5EDDF
+color message         #802D40 #F5EDDF
+color search          #F5EDDF #802D40
+color markers         #802D40 #F5EDDF
+color attachment      #802D40 #F5EDDF
+color tilde           #B8A99A #F5EDDF
+
+# Message index
+
+color index           #292321 #F5EDDF ".*"
+color index           #802D40 #F5EDDF "~N"
+color index           #802D40 #F5EDDF "~U"
+color index           #B00020 #F5EDDF "~D"
+color index           #996020 #F5EDDF "~F"
+color index           #802D40 #DED0BC "~T"
+
+# Message viewer
+
+color hdrdefault      #802D40 #F5EDDF
+color header          #292321 #F5EDDF "^Subject:"
+color header          #802D40 #F5EDDF "^From:"
+color quoted          #802D40 #F5EDDF
+color quoted1         #756050 #F5EDDF
+color quoted2         #967D68 #F5EDDF
+color signature       #756050 #F5EDDF
+
+# Sidebar
+
+color sidebar_ordinary   #292321 #DED0BC
+color sidebar_indicator  #F5EDDF #802D40
+color sidebar_highlight  #F5EDDF #802D40
+color sidebar_new        #802D40 #DED0BC
+color sidebar_flagged    #996020 #DED0BC
+color sidebar_divider    #802D40 #DED0BC
+color sidebar_background #292321 #DED0BC
+
+# MIME and attachments
+
+set mailcap_path = "~/.config/neomutt/mailcap"
+
+auto_view text/html
+alternative_order text/plain text/html

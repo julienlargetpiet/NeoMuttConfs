@@ -1,0 +1,5 @@
+image/*; sxiv %s
+video/*; mpv %s
+audio/*; mpv --no-video %s
+application/pdf; zathura %s
+text/html; w3m -T text/html -dump %s; copiousoutput
